@@ -103,6 +103,9 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
 .quick-list span:hover{background:var(--quick-hover-bg);border-color:var(--badge-num-border);color:var(--quick-hover-text)}
 .fuzzy-hint{text-align:center;margin-top:8px;font-size:.85rem;color:var(--fuzzy-text);font-weight:500;display:none}
 .fuzzy-hint.show{display:block}
+.quick-label{text-align:center;margin-top:14px;font-size:.8rem;font-weight:700;color:var(--text-faint)}
+.last-update{text-align:center;margin-top:8px;font-size:.8rem;color:var(--text-dim);font-weight:500}
+.result-btns{flex-wrap:wrap}
 
 .inv-tabs{display:inline-flex;gap:0;margin-top:14px;background:var(--item-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:4px;overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
 .inv-tab{padding:12px 30px;border-radius:13px;font-size:.92rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--text-faint);transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;white-space:nowrap;letter-spacing:0}
@@ -219,7 +222,9 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
       <button id="searchBtn" onclick="doSearch()">بحث</button>
     </div>
     <div class="fuzzy-hint" id="fuzzyHint"></div>
+    <div class="quick-label" id="quickLabel" style="display:none">الأكثر بحثا</div>
     <div class="quick-list" id="quickList"></div>
+    <div class="last-update" id="lastUpdate"></div>
   </div>
   <div class="result" id="result">
     <div class="res-header">
@@ -229,10 +234,7 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
         <span class="badge inv-badge-date" id="invDate"></span>
       </div>
       <div class="bal-badge" id="balBadge" style="display:none"><span id="balLabel"></span><span class="bal-val" id="balVal"></span></div>
-      <div class="inv-tabs" id="invTabs" style="display:none">
-        <button class="inv-tab active" id="tabLatest" onclick="switchInv('latest')">الأخيرة</button>
-        <button class="inv-tab" id="tabPrev" onclick="switchInv('prev')">السابقة</button>
-      </div>
+      <div class="inv-tabs" id="invTabs" style="display:none"></div>
     </div>
     <div class="items-wrap">
       <h3>أصناف الفاتورة</h3>
@@ -251,6 +253,9 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
     </div>
     <div class="result-btns">
       <button class="btn-print" onclick="window.print()">طباعة الفاتورة</button>
+      <button class="btn-print" id="btnCopy" onclick="copyInvoiceText()">نسخ الفاتورة</button>
+      <button class="btn-print" id="btnWhats" onclick="shareWhatsApp()">واتساب</button>
+      <button class="btn-print" id="btnLink" onclick="copyInvoiceLink()">نسخ الرابط</button>
     </div>
   </div>
   <div class="state-msg" id="notFound">
@@ -298,6 +303,8 @@ function loadData(){
       loading.classList.remove('show');
       document.getElementById('loadingError').classList.remove('show');
       showQuickPicks();
+      showLastUpdate();
+      openCustomerFromLink();
       // Hide the loading indicator permanently
       setTimeout(function(){ loading.style.display = 'none'; }, 500);
     })
@@ -308,6 +315,110 @@ function loadData(){
     });
 }
 
+function getInvoices(raw){
+  if(!raw)return [];
+  var list=[];
+  if(raw.latest)list.push(raw.latest);
+  if(raw.prev)list.push(raw.prev);
+  if(Array.isArray(raw.history)){for(var i=0;i<raw.history.length;i++)list.push(raw.history[i]);}
+  if(!list.length&&raw.inv)list.push(raw);
+  return list.slice(0,5);
+}
+function loadSearchCounts(){
+  try{return JSON.parse(localStorage.getItem('invoice_search_counts')||'{}')||{};}catch(e){return {};}
+}
+function saveSearchCounts(c){try{localStorage.setItem('invoice_search_counts',JSON.stringify(c));}catch(e){}}
+function recordSearch(name){
+  if(!name)return;
+  var c=loadSearchCounts();
+  var prev=c[name]||{count:0,last:0};
+  c[name]={count:(prev.count||0)+1,last:Date.now()};
+  saveSearchCounts(c);
+}
+function getTopSearches(){
+  var c=loadSearchCounts();
+  return Object.keys(c).filter(function(n){return DATA[n];}).sort(function(a,b){
+    var d=(c[b].count||0)-(c[a].count||0);if(d!==0)return d;return (c[b].last||0)-(c[a].last||0);
+  }).slice(0,6);
+}
+function showLastUpdate(){
+  var el=document.getElementById('lastUpdate');if(!el)return;
+  var max='';
+  for(var k in DATA){var raw=DATA[k];var dt=raw&&raw.latest&&raw.latest.date;if(dt&&(!max||dt>max))max=dt;}
+  el.textContent=max?('أحدث فاتورة في البيانات: '+max):'';
+}
+function openCustomerFromLink(){
+  try{
+    var params=new URLSearchParams(location.search);
+    var q=params.get('customer');if(!q)return;
+    var name=null;
+    if(DATA[q])name=q;
+    else{for(var k in DATA){if((DATA[k].display_name||k)===q){name=k;break;}}}
+    if(name){search.value=name;showResult(name);}
+  }catch(e){}
+}
+function formatMoney(n){return Number(n).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function currentInvoice(){
+  var raw=DATA[window._currentCustomer];if(!raw)return null;
+  var invs=getInvoices(raw);var idx=window._currentIndex||0;if(idx>=invs.length)idx=0;
+  return {raw:raw,inv:invs[idx]};
+}
+function buildInvoiceText(){
+  var cur=currentInvoice();if(!cur)return '';
+  var dn=DISPLAY_NAME[window._currentCustomer]||window._currentCustomer;
+  var d=cur.inv;var lines=[];
+  lines.push('آخر فاتورة للعميل');
+  lines.push('العميل: '+dn);
+  lines.push('فاتورة '+d.inv);
+  lines.push('التاريخ: '+d.date);
+  d.items.forEach(function(it){
+    lines.push('- '+it.item+': '+it.qty+' × '+Number(it.price).toFixed(2)+' = '+formatMoney(it.total)+' ج.م');
+  });
+  if(d.weight_kg!=null)lines.push('إجمالي الوزن: '+d.weight_kg+' كجم');
+  lines.push('إجمالي الفاتورة: '+formatMoney(d.total)+' ج.م');
+  var bal=cur.raw.balance;
+  if(typeof bal==='number'){
+    var label=bal>0?'مدين':(bal<0?'دائن':'الرصيد');
+    lines.push('الرصيد ('+label+'): '+formatMoney(Math.abs(bal))+' ج.م');
+  }
+  return lines.join('\n');
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+}
+function copyTextToClipboard(text,btn,doneLabel){
+  function done(){if(btn){var old=btn.textContent;btn.textContent=doneLabel||'تم النسخ';setTimeout(function(){btn.textContent=old;},1500);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done();});}
+  else{fallbackCopy(text);done();}
+}
+function copyInvoiceText(){var t=buildInvoiceText();if(!t)return;copyTextToClipboard(t,document.getElementById('btnCopy'),'تم النسخ');}
+function shareWhatsApp(){var t=buildInvoiceText();if(!t)return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+function copyInvoiceLink(){
+  var url=location.origin+location.pathname+'?customer='+encodeURIComponent(window._currentCustomer||'');
+  copyTextToClipboard(url,document.getElementById('btnLink'),'تم نسخ الرابط');
+}
+function renderTabs(name,activeIndex){
+  var raw=DATA[name];var tabs=document.getElementById('invTabs');if(!raw||!tabs)return;
+  var invs=getInvoices(raw);
+  if(!invs.length){tabs.style.display='none';tabs.innerHTML='';return;}
+  tabs.style.display='flex';
+  tabs.innerHTML=invs.map(function(inv,i){
+    var label=i===0?'الأخيرة':(i===1?'السابقة':inv.inv);
+    var cls='inv-tab'+(i===activeIndex?' active':'');
+    return '<button class="'+cls+'" onclick="switchInvByIndex('+i+')">'+label+'</button>';
+  }).join('');
+}
+function switchInvByIndex(index){
+  var raw=DATA[window._currentCustomer];if(!raw)return;
+  var invs=getInvoices(raw);if(index<0||index>=invs.length)return;
+  window._currentIndex=index;
+  window._currentMode=index===0?'latest':(index===1?'prev':'inv'+index);
+  renderInv(invs[index],window._currentCustomer);
+  renderTabs(window._currentCustomer,index);
+}
+
 function nn(s){if(!s)return'';s=s.trim();s=s.replace(/[\u064B-\u065F\u0670\u0610-\u061A]/g,'');s=s.replace(/[أإآ]/g,'ا');s=s.replace(/ة/g,'ه');s=s.replace(/ى/g,'ي');s=s.replace(/ئ/g,'ي');s=s.replace(/ؤ/g,'و');s=s.replace(/ـ/g,'');s=s.replace(/\s+/g,' ').trim();return s;}
 
 function levenshtein(a,b){var m=a.length,n=b.length,dp=[],i,j;for(i=0;i<=m;i++)dp[i]=[i];for(j=0;j<=n;j++)dp[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1]);return dp[m][n];}
@@ -315,6 +426,16 @@ function levenshtein(a,b){var m=a.length,n=b.length,dp=[],i,j;for(i=0;i<=m;i++)d
 function smartSearch(query){
   if(!DATA_READY) return null;
   var q=query.trim();if(!q)return null;
+  // 0. Search by invoice number (M1850 / m1850), case-insensitive
+  var invQ=q.toUpperCase();
+  if(/^M\d+$/.test(invQ)){
+    for(var ii=0;ii<NAMES.length;ii++){
+      var invs=getInvoices(DATA[NAMES[ii]]);
+      for(var ij=0;ij<invs.length;ij++){
+        if(invs[ij]&&invs[ij].inv&&String(invs[ij].inv).toUpperCase()===invQ)return{name:NAMES[ii],method:'invoice',invIndex:ij};
+      }
+    }
+  }
   // 1. Exact match
   for(var i=0;i<NAMES.length;i++)if(NAMES[i]===q)return{name:NAMES[i],method:'exact'};
   var nq=nn(q);
@@ -363,8 +484,13 @@ var search=document.getElementById('search'),suggestions=document.getElementById
 
 function showQuickPicks(){
   if(!DATA_READY||!NAMES.length)return;
-  var picks=NAMES.sort(function(){return Math.random()-0.5}).slice(0,6);
-  document.getElementById('quickList').innerHTML=picks.map(function(n){return '<span onclick="selectName(\''+n.replace(/'/g,"\\'")+'\')">'+n+'</span>';}).join('');
+  var label=document.getElementById('quickLabel');
+  var list=document.getElementById('quickList');
+  var picks=getTopSearches();
+  if(!picks.length){if(label)label.style.display='none';list.innerHTML='';list.style.display='none';return;}
+  if(label)label.style.display='block';
+  list.style.display='flex';
+  list.innerHTML=picks.map(function(n){var dn=DISPLAY_NAME[n]||n;return '<span onclick="selectName(\''+n.replace(/'/g,"\\'")+'\')">'+dn+'</span>';}).join('');
 }
 
 function selectName(name){search.value=name;suggestions.classList.remove('show');showResult(name);}
@@ -376,39 +502,32 @@ function doSearch(){
   if(match){
     if(match.method==='fuzzy'||match.method==='fuzzy_contains'||match.method==='normalized'){fuzzyHint.textContent='هل تقصد: '+match.name+'؟';fuzzyHint.classList.add('show');}
     if(match.alternatives&&match.alternatives.length>1){fuzzyHint.textContent='تم العثور على '+match.alternatives.length+' نتائج — أقربها: '+match.name;fuzzyHint.classList.add('show');}
-    showResult(match.name);
+    showResult(match.name,match.invIndex);
   }else{notFound.classList.add('show');}
 }
 
-function showResult(name){
+function showResult(name,invIndex){
   var raw=DATA[name];if(!raw){result.classList.remove('show');notFound.classList.add('show');return;}
-  // Support both old flat format and new latest/prev format
-  var d;
-  if(raw.latest)d=raw.latest;else d=raw;
-  // Store for toggling
+  var invs=getInvoices(raw);
+  if(!invs.length){result.classList.remove('show');notFound.classList.add('show');return;}
+  var idx=(typeof invIndex==='number'&&invIndex>=0&&invIndex<invs.length)?invIndex:0;
+  recordSearch(name);
   window._currentCustomer=name;
-  window._currentMode='latest';
-  renderInv(d,name);
+  window._currentIndex=idx;
+  window._currentMode=idx===0?'latest':(idx===1?'prev':'inv'+idx);
+  renderInv(invs[idx],name);
   result.classList.add('show');
   notFound.classList.remove('show');
-  // Show/hide tabs
-  var tabs=document.getElementById('invTabs');
-  var tabPrev=document.getElementById('tabPrev');
-  if(raw.latest && raw.prev){tabs.style.display='flex';tabPrev.classList.remove('disabled');}
-  else if(raw.latest){tabs.style.display='flex';tabPrev.classList.add('disabled');}
-  else{tabs.style.display='none';}
-  document.getElementById('tabLatest').classList.add('active');
-  tabPrev.classList.remove('active');
+  renderTabs(name,idx);
+  showQuickPicks();
 }
 
 function switchInv(mode){
-  var raw=DATA[window._currentCustomer];if(!raw)return;
-  var d=mode==='prev' && raw.prev ? raw.prev : raw.latest;
-  if(!d)return;
-  window._currentMode=mode;
-  document.getElementById('tabLatest').classList.toggle('active',mode==='latest');
-  document.getElementById('tabPrev').classList.toggle('active',mode==='prev');
-  renderInv(d,window._currentCustomer);
+  if(typeof mode==='number'){switchInvByIndex(mode);return;}
+  if(mode==='latest'){switchInvByIndex(0);return;}
+  if(mode==='prev'){switchInvByIndex(1);return;}
+  var n=parseInt(mode,10);if(!isNaN(n)){switchInvByIndex(n);return;}
+  switchInvByIndex(0);
 }
 
 function renderInv(d,name){
@@ -422,7 +541,7 @@ function renderInv(d,name){
     rows+='<tr>'+
       '<td><span class="item-name">'+it.item+'</span></td>'+
       '<td class="num">'+qtyDisplay+'</td>'+
-      '<td class="num">'+it.price.toFixed(4)+'</td>'+
+      '<td class="num">'+it.price.toFixed(2)+'</td>'+
       '<td class="amt">'+it.total.toLocaleString('en',{minimumFractionDigits:2})+' \u062c.\u0645</td>'+
       '</tr>';
   });
