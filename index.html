@@ -255,7 +255,6 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
       <button class="btn-print" onclick="window.print()">طباعة الفاتورة</button>
       <button class="btn-print" id="btnCopy" onclick="copyInvoiceText()">نسخ الفاتورة</button>
       <button class="btn-print" id="btnWhats" onclick="shareWhatsApp()">واتساب</button>
-      <button class="btn-print" id="btnLink" onclick="copyInvoiceLink()">نسخ الرابط</button>
     </div>
   </div>
   <div class="state-msg" id="notFound">
@@ -395,10 +394,6 @@ function copyTextToClipboard(text,btn,doneLabel){
 }
 function copyInvoiceText(){var t=buildInvoiceText();if(!t)return;copyTextToClipboard(t,document.getElementById('btnCopy'),'تم النسخ');}
 function shareWhatsApp(){var t=buildInvoiceText();if(!t)return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
-function copyInvoiceLink(){
-  var url=location.origin+location.pathname+'?customer='+encodeURIComponent(window._currentCustomer||'');
-  copyTextToClipboard(url,document.getElementById('btnLink'),'تم نسخ الرابط');
-}
 function renderTabs(name,activeIndex){
   var raw=DATA[name];var tabs=document.getElementById('invTabs');if(!raw||!tabs)return;
   var invs=getInvoices(raw);
