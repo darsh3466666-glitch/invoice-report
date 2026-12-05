@@ -110,22 +110,22 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
 .last-update{text-align:center;margin-top:8px;font-size:.8rem;color:var(--text-dim);font-weight:500}
 .result-btns{flex-wrap:wrap}
 
-.inv-tabs{display:inline-flex;gap:0;margin-top:14px;background:var(--item-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:4px;overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
+.inv-tabs{display:inline-flex;flex:1 1 100%;gap:0;margin-top:14px;background:var(--item-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:4px;overflow:hidden;box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
 .inv-tab{padding:12px 30px;border-radius:13px;font-size:.92rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--text-dim);transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;white-space:nowrap;letter-spacing:0}
 .inv-tab.active{background:var(--btn-bg);color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.4),0 2px 6px rgba(0,0,0,.18);transform:scale(1.02)}
 .inv-tab:not(.active):hover{color:var(--text);background:rgba(255,255,255,.04)}
 .inv-tab.disabled{opacity:.2;cursor:not-allowed;pointer-events:none}
-.bal-badge{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:1.05rem;font-weight:800;font-family:'Tajawal',sans-serif;margin-top:14px}
+.bal-badge{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;flex:1 1 100%;box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:1.05rem;font-weight:800;font-family:'Tajawal',sans-serif;margin-top:14px}
 .bal-badge.debtor{background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.2);color:#f87171}
 .bal-badge.creditor{background:rgba(34,197,94,0.08);border:1.5px solid rgba(34,197,94,0.2);color:#4ade80}
-.bal-badge.zero{background:rgba(255,255,255,0.03);border:1.5px solid var(--card-border);color:var(--text-dim)}
+.bal-badge.zero{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);color:var(--text)}
 .bal-badge .bal-val{font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;font-size:1.3rem;font-weight:900}
 body.light .bal-badge.debtor{color:#dc2626;background:rgba(239,68,68,0.10)}
 body.light .bal-badge.creditor{color:#059669;background:rgba(34,197,94,0.10)}
-body.light .bal-badge.zero{color:var(--text-dim)}
+body.light .bal-badge.zero{color:var(--text);background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.15)}
 @media(max-width:600px){.bal-badge{padding:14px 16px;font-size:1.05rem;border-radius:14px}.bal-badge .bal-val{font-size:1.3rem}}
-.weight-bar{margin:0 36px 12px;padding:14px 22px;background:rgba(251,191,36,0.07);border:1.5px solid rgba(251,191,36,0.2);border-radius:16px;display:flex;justify-content:space-between;align-items:center}
-.weight-bar .w-label{font-size:.95rem;font-weight:700;color:var(--text-dim)}
+.weight-bar{margin:0 36px 12px;padding:14px 22px;background:rgba(251,191,36,0.10);border:1.5px solid rgba(251,191,36,0.35);border-radius:16px;display:flex;justify-content:space-between;align-items:center}
+.weight-bar .w-label{font-size:.95rem;font-weight:700;color:var(--text)}
 .weight-bar .w-value{font-size:1.35rem;font-weight:900;color:#fbbf24;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;letter-spacing:1px}
 body.light .weight-bar .w-value{color:#b45309}
 body.light .weight-bar .w-label{color:var(--text)}
