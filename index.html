@@ -73,7 +73,7 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
 .result.show{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .res-header{padding:20px 16px 16px;border-bottom:1px solid var(--card-border);display:flex;flex-direction:column;align-items:stretch;gap:12px}
-.res-header .cust-name{font-size:1.1rem;line-height:1.3;font-weight:800;color:var(--text);word-break:break-word;overflow-wrap:break-word;width:100%;max-width:100%}
+.res-header .cust-name{font-size:1.2rem;line-height:1.3;font-weight:800;color:var(--text);word-break:break-word;overflow-wrap:break-word;width:100%;max-width:100%}
 .res-header .inv-badge{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
 .res-header .badge{padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:700;display:inline-block;width:fit-content}
 .inv-badge-num{background:var(--badge-num-bg);border:1px solid var(--badge-num-border);color:var(--badge-num-text)}
@@ -81,22 +81,22 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
 .items-wrap{padding:12px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .items-wrap h3{font-size:.78rem;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;padding:0 4px}
 .items-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0 6px;table-layout:auto}
-.items-table th{text-align:center;padding:8px 6px;font-size:.72rem;font-weight:700;color:var(--th-color);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.items-table th{text-align:center;padding:8px 6px;font-size:.8rem;font-weight:700;color:var(--th-color);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
 .items-table th:nth-child(1){text-align:right}
-.items-table td{padding:10px 6px;background:var(--item-bg);font-size:.85rem;color:var(--text-dim);border-radius:6px;vertical-align:middle}
+.items-table td{padding:10px 6px;background:var(--item-bg);font-size:.95rem;color:var(--text-dim);border-radius:6px;vertical-align:middle}
 .items-table td:nth-child(1){text-align:right}
 .items-table td:nth-child(2){text-align:center;white-space:nowrap}
 .items-table td:nth-child(3){text-align:center;white-space:nowrap}
 .items-table td:nth-child(4){text-align:center;white-space:nowrap}
-.items-table .item-name{font-weight:700;color:var(--text);font-size:.85rem;line-height:1.4}
+.items-table .item-name{font-weight:700;color:var(--text);font-size:.95rem;line-height:1.4}
 .items-table .num{font-weight:700!important;color:var(--text)!important;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;text-align:right}
 .items-table .amt{font-weight:700;color:var(--total-text)}
 .total-bar{margin:12px 16px 16px;padding:14px 16px;background:var(--total-bar-bg);border:1px solid var(--total-bar-border);border-radius:18px;display:flex;justify-content:space-between;align-items:center}
 .total-bar .total-label{font-size:.95rem;font-weight:600;color:var(--text-dim)}
-.total-bar .total-value{font-size:1.4rem;font-weight:900;color:var(--total-text);font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;white-space:nowrap}
+.total-bar .total-value{font-size:1.5rem;font-weight:900;color:var(--total-text);font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;white-space:nowrap}
 .result-btns{display:none;padding:0 16px 20px;flex-direction:column;gap:10px}
 .result.show .result-btns{display:flex}
-.btn-print{flex:none;width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;font-size:1.05rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;transition:all .3s;background:var(--input-bg);border:2px solid var(--input-border);color:var(--text);white-space:nowrap}
+.btn-print{flex:none;width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;font-size:1.1rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;transition:all .3s;background:var(--input-bg);border:2px solid var(--input-border);color:var(--text);white-space:nowrap}
 .btn-print svg{width:18px;height:18px;flex:none}
 .btn-whats{background:#22c55e;border-color:#16a34a;color:#fff}
 .btn-whats:hover{background:#16a34a;border-color:#15803d;color:#fff}
@@ -124,17 +124,21 @@ body{font-family:'Tajawal',-apple-system,'SF Pro Display',sans-serif;background:
 .bal-badge.debtor{background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.2);color:#f87171}
 .bal-badge.creditor{background:rgba(34,197,94,0.08);border:1.5px solid rgba(34,197,94,0.2);color:#4ade80}
 .bal-badge.zero{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);color:var(--text)}
-.bal-badge .bal-val{font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;font-size:1.3rem;font-weight:900;white-space:nowrap}
+.bal-badge .bal-val{font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;font-size:1.4rem;font-weight:900;white-space:nowrap}
 body.light .bal-badge.debtor{color:#dc2626;background:rgba(239,68,68,0.10)}
 body.light .bal-badge.creditor{color:#059669;background:rgba(34,197,94,0.10)}
 body.light .bal-badge.zero{color:var(--text);background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.15)}
-@media(max-width:600px){.bal-badge{padding:14px 16px;font-size:1.05rem;border-radius:14px}.bal-badge .bal-val{font-size:1.3rem}}
+@media(max-width:600px){.bal-badge{padding:14px 16px;font-size:1.05rem;border-radius:14px}.bal-badge .bal-val{font-size:1.4rem}}
 .weight-bar{margin:0 16px 12px;padding:14px 16px;background:rgba(251,191,36,0.10);border:1.5px solid rgba(251,191,36,0.35);border-radius:16px;display:flex;justify-content:space-between;align-items:center}
 .weight-bar .w-label{font-size:.95rem;font-weight:700;color:var(--text)}
-.weight-bar .w-value{font-size:1.25rem;white-space:nowrap;font-weight:900;color:#fbbf24;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;letter-spacing:1px}
+.weight-bar .w-value{font-size:1.35rem;white-space:nowrap;font-weight:900;color:#fbbf24;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;letter-spacing:1px}
 body.light .weight-bar .w-value{color:#b45309}
 body.light .weight-bar .w-label{color:var(--text)}
-@media(max-width:600px){.inv-tabs{width:100%;box-sizing:border-box;border-radius:14px;padding:4px}.inv-tab{flex:1;padding:12px 8px;font-size:.9rem;border-radius:10px;text-align:center}.weight-bar{margin:0 16px 12px;padding:14px 16px;border-radius:14px}.weight-bar .w-label{font-size:.95rem;color:var(--text)}.weight-bar .w-value{font-size:1.25rem}
+.totals-row{display:flex;gap:10px;margin:12px 16px 16px}
+.totals-row .weight-bar,.totals-row .total-bar{flex:1;margin:0;padding:12px 14px}
+.totals-row .weight-bar .w-label,.totals-row .total-bar .total-label{font-size:.85rem}
+.totals-row .weight-bar .w-value,.totals-row .total-bar .total-value{font-size:1.15rem;white-space:nowrap}
+@media(max-width:600px){.inv-tabs{width:100%;box-sizing:border-box;border-radius:14px;padding:4px}.inv-tab{flex:1;padding:12px 8px;font-size:.9rem;border-radius:10px;text-align:center}.weight-bar{margin:0 16px 12px;padding:14px 16px;border-radius:14px}.weight-bar .w-label{font-size:.95rem;color:var(--text)}.weight-bar .w-value{font-size:1.35rem}
   
   .top-bar{top:4px;left:4px}
   .icon-btn{height:32px;min-width:32px;padding:0 8px;font-size:.72rem;border-radius:8px}
@@ -150,7 +154,7 @@ body.light .weight-bar .w-label{color:var(--text)}
   .quick-list span{padding:8px 14px;font-size:.85rem;border-radius:14px}
   .res-header{padding:20px 16px 16px;flex-direction:column;align-items:stretch;gap:12px}
   .res-header .cust-name{width:100%}
-  .res-header .cust-name{font-size:1.1rem;line-height:1.3}
+  .res-header .cust-name{font-size:1.2rem;line-height:1.3}
   .res-header .inv-badge{flex-direction:row;flex-wrap:wrap;gap:8px}
   .res-header .badge{padding:8px 14px;font-size:.85rem;border-radius:10px;display:inline-block;width:fit-content}
   
@@ -161,32 +165,45 @@ body.light .weight-bar .w-label{color:var(--text)}
   .items-wrap h3{font-size:.78rem;margin-bottom:6px;padding:0 4px}
   
   .items-table{width:100%;min-width:0;border-spacing:0 6px;table-layout:auto}
-  .items-table th{padding:8px 6px;font-size:.72rem;white-space:nowrap;text-align:center}
+  .items-table th{padding:8px 6px;font-size:.8rem;white-space:nowrap;text-align:center}
   .items-table th:nth-child(1){text-align:right}
-  .items-table td{padding:10px 6px;font-size:.85rem;border-radius:6px;vertical-align:middle;background:var(--item-bg)}
+  .items-table td{padding:10px 6px;font-size:.95rem;border-radius:6px;vertical-align:middle;background:var(--item-bg)}
   .items-table td:nth-child(1){text-align:right}
   .items-table td:nth-child(2){text-align:center;white-space:nowrap}
   .items-table td:nth-child(3){text-align:center;white-space:nowrap}
   .items-table td:nth-child(4){text-align:center;white-space:nowrap}
-  .items-table .item-name{font-size:.85rem;line-height:1.4}
+  .items-table .item-name{font-size:.95rem;line-height:1.4}
   .items-table .num{text-align:center!important;direction:ltr}
   .items-table .amt{text-align:center!important;direction:ltr;font-weight:700}
   
   .total-bar{margin:12px 16px 16px;padding:14px 16px;border-radius:14px}
   .total-bar .total-label{font-size:.95rem}
-  .total-bar .total-value{font-size:1.4rem}
+  .total-bar .total-value{font-size:1.5rem}
   .result-btns{padding:0 16px 20px;flex-direction:column;gap:10px}
-  .btn-print{width:100%;min-height:52px;padding:14px 16px;font-size:1rem;border-radius:14px;white-space:nowrap}
+  .btn-print{width:100%;min-height:52px;padding:14px 16px;font-size:1.1rem;border-radius:14px;white-space:nowrap}
   .suggestions{max-height:180px}
   .suggestions div{font-size:.82rem;padding:10px 12px}
   .update-panel{padding:20px 12px;border-radius:16px}
   .update-panel h2{font-size:1.1rem}
   .update-panel p{font-size:.8rem}
 }
+.calc{border-top:1px solid var(--card-border);padding:20px 16px 24px}
+.calc h3{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:4px}
+.calc-note{font-size:.8rem;color:var(--text-dim);margin-bottom:14px}
+.calc-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.calc-row{display:flex;flex-direction:column;gap:6px;background:var(--item-bg);border:1px solid var(--card-border);border-radius:12px;padding:10px}
+.calc-row .calc-name{width:100%;padding:10px 12px;border:2px solid var(--input-border);border-radius:10px;background:var(--input-bg);color:var(--text);font-size:.95rem;font-family:'Tajawal',sans-serif;box-sizing:border-box}
+.calc-row .calc-nums{display:flex;gap:8px;align-items:center}
+.calc-row .calc-nums input{flex:1;min-width:0;padding:10px 8px;border:2px solid var(--input-border);border-radius:10px;background:var(--input-bg);color:var(--text);font-size:.95rem;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;text-align:center}
+.calc-row .calc-line-total{font-size:.95rem;font-weight:800;color:var(--total-text);white-space:nowrap;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr}
+.calc-row .calc-del{align-self:flex-end;background:none;border:none;color:var(--text-faint);font-size:1.2rem;cursor:pointer;padding:2px 8px}
+.calc-add{margin-bottom:12px}
+.calc-totals{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;background:var(--total-bar-bg);border:1px solid var(--total-bar-border);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:.9rem;color:var(--text-dim)}
+.calc-totals b{color:var(--total-text);font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;white-space:nowrap}
 @media print{
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important;font-size:11pt!important;font-family:'Tajawal',sans-serif!important;min-height:auto!important;display:block!important}
-  .bg,.top-bar,.search-card,.quick-list,.state-msg,.result-btns,.suggestions,.fuzzy-hint,#loading{display:none!important}
+  .bg,.top-bar,.search-card,.quick-list,.state-msg,.result-btns,.calc,.suggestions,.fuzzy-hint,#loading{display:none!important}
   .main{margin:0!important;max-width:100%!important;width:100%!important;padding:0!important}
   .result{display:block!important;background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important;animation:none!important;width:100%!important;overflow:visible!important}
   .res-header{display:block!important;padding:5mm 0!important;border-bottom:1.5pt solid #000!important;margin-bottom:3mm!important}
@@ -210,6 +227,7 @@ body.light .weight-bar .w-label{color:var(--text)}
   .weight-bar{display:flex!important;margin:2mm 0!important;background:#fff8e1!important;border:1.5pt solid #000!important;padding:2mm 5mm!important;border-radius:2mm!important}
   .weight-bar .w-label{color:#333!important;font-size:10pt!important}
   .weight-bar .w-value{color:#000!important;font-size:11pt!important;font-weight:800!important}
+  .totals-row{display:block!important}
   .inv-tabs{display:none!important}
   .bal-badge{display:inline-flex!important;background:#fff!important;border:1.5pt solid #000!important;color:#000!important;padding:2mm 5mm!important;margin:2mm 0!important;border-radius:2mm!important;font-size:10pt!important}
   .bal-badge .bal-val{color:#c00!important;font-size:11pt!important;font-weight:900!important}
@@ -257,18 +275,32 @@ body.light .weight-bar .w-label{color:var(--text)}
         <tbody id="itemsBody"></tbody>
       </table>
     </div>
-    <div class="weight-bar" id="weightBar">
-      <span class="w-label">إجمالي الوزن</span>
-      <span class="w-value" id="weightVal"></span>
-    </div>
-    <div class="total-bar">
-      <span class="total-label">إجمالي الفاتورة</span>
-      <span class="total-value" id="totalVal"></span>
+    <div class="totals-row">
+      <div class="weight-bar" id="weightBar">
+        <span class="w-label">إجمالي الوزن</span>
+        <span class="w-value" id="weightVal"></span>
+      </div>
+      <div class="total-bar">
+        <span class="total-label">إجمالي الفاتورة</span>
+        <span class="total-value" id="totalVal"></span>
+      </div>
     </div>
     <div class="result-btns">
       <button class="btn-print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة الفاتورة</button>
       <button class="btn-print" id="btnCopy" onclick="copyInvoiceText()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ الفاتورة</button>
       <button class="btn-print btn-whats" id="btnWhats" onclick="shareWhatsApp()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب</button>
+    </div>
+    <div class="calc" id="calc">
+      <h3>الآلة الحاسبة</h3>
+      <p class="calc-note">التعديل هنا نسخة للحساب والنسخ بس، مش بيغير الفاتورة المسجلة</p>
+      <datalist id="calcItems"></datalist>
+      <div class="calc-rows" id="calcRows"></div>
+      <button class="btn-print calc-add" id="btnCalcAdd" onclick="calcAddRow()">+ إضافة صنف</button>
+      <div class="calc-totals">
+        <span class="calc-total-item">إجمالي الوزن: <b id="calcWeightVal"></b></span>
+        <span class="calc-total-item">إجمالي الفاتورة: <b id="calcTotalVal"></b></span>
+      </div>
+      <button class="btn-print" id="btnCalcCopy" onclick="calcCopy()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ الفاتورة المعدلة</button>
     </div>
   </div>
   <div class="state-msg" id="notFound">
@@ -317,6 +349,7 @@ function loadData(){
       document.getElementById('loadingError').classList.remove('show');
       showQuickPicks();
       showLastUpdate();
+      buildCalcItems();
       openCustomerFromLink();
       // Hide the loading indicator permanently
       setTimeout(function(){ loading.style.display = 'none'; }, 500);
@@ -408,6 +441,103 @@ function copyTextToClipboard(text,btn,doneLabel){
   else{fallbackCopy(text);done();}
 }
 function copyInvoiceText(){var t=buildInvoiceText();if(!t)return;copyTextToClipboard(t,document.getElementById('btnCopy'),'تم النسخ');}
+
+// ====== CALCULATOR (editable copy of the shown invoice; never changes the recorded invoice) ======
+var calcRows=[];
+var CALC_SVC={'تصنيع':1,'عمال':1,'نقل':1};
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function buildCalcItems(){
+  var dl=document.getElementById('calcItems');if(!dl)return;
+  var seen={},names=[];
+  for(var k in DATA){var invs=getInvoices(DATA[k]);for(var i=0;i<invs.length;i++){var items=invs[i].items||[];for(var j=0;j<items.length;j++){var n=items[j].item;if(n&&!seen[n]){seen[n]=1;names.push(n);}}}}
+  names.sort();
+  dl.innerHTML=names.map(function(n){return '<option value="'+escAttr(n)+'">';}).join('');
+}
+function buildCalcRows(items){
+  calcRows=[];
+  if(items){for(var i=0;i<items.length;i++){calcRows.push({item:items[i].item,qty:Number(items[i].qty)||0,price:Number(items[i].price)||0});}}
+  calcRender();
+}
+function calcRender(){
+  var c=document.getElementById('calcRows');if(!c)return;
+  var html='';
+  for(var i=0;i<calcRows.length;i++){
+    var r=calcRows[i];
+    html+='<div class="calc-row">'
+      +'<input class="calc-name" type="text" list="calcItems" value="'+escAttr(r.item)+'" placeholder="اسم الصنف" data-i="'+i+'" data-f="item" oninput="calcRowInput(this)">'
+      +'<div class="calc-nums">'
+      +'<input type="number" inputmode="decimal" min="0" step="any" value="'+r.qty+'" data-i="'+i+'" data-f="qty" oninput="calcRowInput(this)" aria-label="الكمية">'
+      +'<input type="number" inputmode="decimal" min="0" step="any" value="'+r.price+'" data-i="'+i+'" data-f="price" oninput="calcRowInput(this)" aria-label="سعر الوحدة">'
+      +'<span class="calc-line-total">'+formatMoney((Number(r.qty)||0)*(Number(r.price)||0))+' ج.م</span>'
+      +'</div>'
+      +'<button type="button" class="calc-del" data-i="'+i+'" onclick="calcDelRow(this)" aria-label="حذف الصنف">×</button>'
+      +'</div>';
+  }
+  c.innerHTML=html;
+  calcUpdate();
+}
+function calcRowInput(el){
+  if(!el||!el.getAttribute)return;
+  var i=parseInt(el.getAttribute('data-i'),10),f=el.getAttribute('data-f');
+  if(isNaN(i)||!calcRows[i])return;
+  if(f==='item'){calcRows[i].item=el.value;}
+  else if(f==='qty'){calcRows[i].qty=Math.max(0,Number(el.value)||0);}
+  else if(f==='price'){calcRows[i].price=Math.max(0,Number(el.value)||0);}
+  calcUpdate();
+}
+function calcUpdate(){
+  var w=0,tot=0;
+  for(var i=0;i<calcRows.length;i++){
+    var r=calcRows[i],q=Number(r.qty)||0,p=Number(r.price)||0;
+    tot+=q*p;
+    if(!CALC_SVC[String(r.item).trim()])w+=q;
+  }
+  var wv=document.getElementById('calcWeightVal');if(wv)wv.textContent=formatWeight(w)+' كجم';
+  var tv=document.getElementById('calcTotalVal');if(tv)tv.textContent=formatMoney(tot)+' ج.م';
+  var rowsEl=document.getElementById('calcRows');
+  if(rowsEl&&rowsEl.querySelectorAll){
+    var spans=rowsEl.querySelectorAll('.calc-line-total');
+    for(var j=0;j<spans.length&&j<calcRows.length;j++){
+      spans[j].textContent=formatMoney((Number(calcRows[j].qty)||0)*(Number(calcRows[j].price)||0))+' ج.م';
+    }
+  }
+}
+function calcAddRow(){
+  calcRows.push({item:'',qty:0,price:0});
+  calcRender();
+}
+function calcDelRow(btn){
+  if(!btn||!btn.getAttribute)return;
+  var i=parseInt(btn.getAttribute('data-i'),10);
+  if(isNaN(i)||!calcRows[i])return;
+  calcRows.splice(i,1);
+  calcRender();
+}
+function calcCopyText(){
+  var cur=currentInvoice();if(!cur)return '';
+  var dn=DISPLAY_NAME[window._currentCustomer]||window._currentCustomer;
+  var d=cur.inv;var lines=[];
+  lines.push('آخر فاتورة للعميل');
+  lines.push('العميل: '+dn);
+  lines.push('فاتورة '+d.inv);
+  lines.push('التاريخ: '+d.date);
+  var w=0,tot=0;
+  for(var i=0;i<calcRows.length;i++){
+    var r=calcRows[i],q=Number(r.qty)||0,p=Number(r.price)||0,lt=q*p;
+    tot+=lt;if(!CALC_SVC[String(r.item).trim()])w+=q;
+    lines.push('- '+r.item+': '+q+' × '+p.toFixed(2)+' = '+formatMoney(lt)+' ج.م');
+  }
+  lines.push('إجمالي الوزن: '+formatWeight(w)+' كجم');
+  lines.push('إجمالي الفاتورة: '+formatMoney(tot)+' ج.م');
+  var bal=cur.raw.balance;
+  if(typeof bal==='number'){
+    var label=bal>0?'مدين':(bal<0?'دائن':'الرصيد');
+    lines.push('الرصيد ('+label+'): '+formatMoney(Math.abs(bal))+' ج.م');
+  }
+  return lines.join('\n');
+}
+function calcCopy(){var t=calcCopyText();if(!t)return;copyTextToClipboard(t,document.getElementById('btnCalcCopy'),'تم النسخ');}
+
 function shareWhatsApp(){var t=buildInvoiceText();if(!t)return;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
 function renderTabs(name,activeIndex){
   var raw=DATA[name];var tabs=document.getElementById('invTabs');if(!raw||!tabs)return;
@@ -583,6 +713,7 @@ function renderInv(d,name){
   }else{
     bad.style.display='none';
   }
+  buildCalcRows(d.items);
 }
 
 search.addEventListener('input',function(){
