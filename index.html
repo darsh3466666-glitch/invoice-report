@@ -198,8 +198,8 @@ body.light .weight-bar .w-label{color:var(--text)}
 .calc-table td{padding:8px 3px}
 .calc-table input{width:100%;min-width:0;box-sizing:border-box;padding:8px 3px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font-size:1.05rem;font-family:'Cairo','Cairo','Tajawal',sans-serif}
 .calc-table input:focus{outline:2px solid #6366f1;outline-offset:1px;background:var(--input-bg)}
-.calc-table input.calc-name-edit{font-size:1.05rem;font-weight:600;text-align:right}
-.calc-table .calc-name-view{display:block;font-size:1.05rem;font-weight:600;color:var(--text);text-align:right;line-height:1.4;overflow-wrap:break-word;white-space:normal;cursor:pointer}
+.calc-table input.calc-name-edit{font-size:1.05rem;font-weight:700;text-align:right}
+.calc-table .calc-name-view{display:block;font-size:1.05rem;font-weight:700;color:var(--text);text-align:right;line-height:1.4;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
 .calc-table input.calc-name-edit{display:none}
 .calc-table input.calc-name-edit.on{display:block}
 .calc-table input.calc-num{font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;text-align:center;font-size:1.05rem;font-weight:700}
@@ -208,7 +208,7 @@ body.light .weight-bar .w-label{color:var(--text)}
 .calc-table input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .calc-table input[type=number]::-webkit-outer-spin-button,.calc-table input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .calc-table input::placeholder{color:var(--text-dim)}
-.calc-table .calc-line-total{display:inline-block;min-width:60px;font-size:1.05rem;font-weight:800;color:var(--total-text);white-space:nowrap;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;border-bottom:1px dotted var(--text-faint);cursor:pointer}
+.calc-table .calc-line-total{display:inline-block;min-width:60px;font-size:1.05rem;font-weight:700;color:var(--total-text);white-space:nowrap;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;border-bottom:1px dotted var(--text-faint);cursor:pointer}
 .calc-table .calc-line-total.confirm{color:#ef4444;border-bottom-color:#ef4444}
 body.light .calc-table .calc-line-total.confirm{color:#dc2626;border-bottom-color:#dc2626}
 .calc-table td.calc-total-cell{cursor:pointer}
@@ -493,8 +493,25 @@ function buildCalcRows(items){
   calcRender();
 }
 function calcReset(){buildCalcRows(calcSource);}
+function calcFitNum(el){
+  if(!el||el.value==null||!el.style||!el.getAttribute)return;
+  var f=el.getAttribute('data-f');
+  var floor=f==='qty'?6:4;
+  var n=String(el.value).length;
+  el.style.width=Math.max(n+1,floor)+'ch';
+  el.size=Math.max(1,n);
+}
 function calcRender(){
   var c=document.getElementById('calcRows');if(!c)return;
+  var maxQ=0,maxP=0;
+  for(var i=0;i<calcRows.length;i++){
+    var rq=calcRows[i].qty,rp=calcRows[i].price;
+    var sq=(rq===''||Number(rq)===0?'':formatQty(rq));
+    var sp=(rp===''||Number(rp)===0?'':Number(rp).toFixed(2));
+    if(sq.length>maxQ)maxQ=sq.length;
+    if(sp.length>maxP)maxP=sp.length;
+  }
+  var qw=Math.max(6,maxQ+1),pw=Math.max(4,maxP+1);
   var html='';
   for(var i=0;i<calcRows.length;i++){
     var r=calcRows[i];
@@ -503,8 +520,8 @@ function calcRender(){
     var ed=(calcEditing===i);
     html+='<tr>'
       +'<td><span class="calc-name-view" data-i="'+i+'" onclick="calcNameEdit(this)"'+(ed?' style="display:none"':'')+'>'+escAttr(r.item)+'</span><input class="calc-name-edit'+(ed?' on':'')+'" type="text" list="calcItems" size="'+Math.max(1,String(r.item||'').length)+'" value="'+escAttr(r.item)+'" placeholder="اسم الصنف" data-i="'+i+'" data-f="item" oninput="calcRowInput(this)" onblur="calcNameSave(this)" onkeydown="calcNameKey(this,event)"></td>'
-      +'<td><input class="calc-num calc-qty" type="text" inputmode="decimal" size="'+Math.max(1,String(qv).length)+'" value="'+escAttr(qv)+'" data-i="'+i+'" data-f="qty" oninput="calcRowInput(this)" onblur="calcQtyBlur(this)" aria-label="الكمية"></td>'
-      +'<td><input class="calc-num calc-price" type="number" inputmode="decimal" min="0" step="any" size="'+Math.max(1,String(pv).length)+'" value="'+pv+'" data-i="'+i+'" data-f="price" oninput="calcRowInput(this)" onblur="calcPriceBlur(this)" aria-label="السعر"></td>'
+      +'<td><input class="calc-num calc-qty" type="text" inputmode="decimal" size="'+Math.max(1,String(qv).length)+'" value="'+escAttr(qv)+'" style="width:'+qw+'ch" data-i="'+i+'" data-f="qty" oninput="calcRowInput(this)" onblur="calcQtyBlur(this)" aria-label="الكمية"></td>'
+      +'<td><input class="calc-num calc-price" type="number" inputmode="decimal" min="0" step="any" size="'+Math.max(1,String(pv).length)+'" value="'+pv+'" style="width:'+pw+'ch" data-i="'+i+'" data-f="price" oninput="calcRowInput(this)" onblur="calcPriceBlur(this)" aria-label="السعر"></td>'
       +'<td class="calc-total-cell" data-i="'+i+'" onclick="calcTotalTap(this)" title="اضغط مرتين للحذف"><span class="calc-line-total">'+formatTotal((Number(r.qty)||0)*(Number(r.price)||0))+'</span></td>'
       +'</tr>';
   }
@@ -518,8 +535,8 @@ function calcRowInput(el){
   if(isNaN(i)||!calcRows[i])return;
   if(calcConfirm!==-1){calcConfirm=-1;}
   if(f==='item'){calcRows[i].item=el.value;}
-  else if(f==='qty'){calcRows[i].qty=Math.max(0,Number(String(el.value).replace(/[,\s]/g,''))||0);}
-  else if(f==='price'){calcRows[i].price=Math.max(0,Number(el.value)||0);}
+  else if(f==='qty'){calcRows[i].qty=Math.max(0,Number(String(el.value).replace(/[,\s]/g,''))||0);calcFitNum(el);}
+  else if(f==='price'){calcRows[i].price=Math.max(0,Number(el.value)||0);calcFitNum(el);}
   calcUpdate();
 }
 function calcQtyBlur(el){
@@ -529,6 +546,7 @@ function calcQtyBlur(el){
   var v=Math.max(0,Number(String(el.value).replace(/[,\s]/g,''))||0);
   calcRows[i].qty=v;
   el.value=(v===0?'':formatQty(v));
+  calcFitNum(el);
   calcUpdate();
 }
 function calcPriceBlur(el){
@@ -539,6 +557,7 @@ function calcPriceBlur(el){
   v=Math.round(v*100)/100;
   calcRows[i].price=v;
   el.value=(v===0?'':v.toFixed(2));
+  calcFitNum(el);
   calcUpdate();
 }
 function calcUpdate(){
@@ -808,7 +827,7 @@ function renderInv(d,name){
       '<td><span class="item-name">'+it.item+'</span></td>'+
       '<td class="num">'+qtyDisplay+'</td>'+
       '<td class="num">'+it.price.toFixed(2)+'</td>'+
-      '<td class="amt">'+formatTotal(it.total)+' \u062c.\u0645</td>'+
+      '<td class="amt">'+formatTotal(it.total)+'</td>'+
       '</tr>';
   });
   document.getElementById('itemsBody').innerHTML=rows;
