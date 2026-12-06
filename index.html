@@ -371,6 +371,7 @@ function openCustomerFromLink(){
   }catch(e){}
 }
 function formatMoney(n){return Number(n).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function formatWeight(w){return Number(w)%1===0?Number(w).toLocaleString('en',{maximumFractionDigits:0}):Number(w).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function currentInvoice(){
   var raw=DATA[window._currentCustomer];if(!raw)return null;
   var invs=getInvoices(raw);var idx=window._currentIndex||0;if(idx>=invs.length)idx=0;
@@ -387,7 +388,7 @@ function buildInvoiceText(){
   d.items.forEach(function(it){
     lines.push('- '+it.item+': '+it.qty+' × '+Number(it.price).toFixed(2)+' = '+formatMoney(it.total)+' ج.م');
   });
-  if(d.weight_kg!=null)lines.push('إجمالي الوزن: '+d.weight_kg+' كجم');
+  if(d.weight_kg!=null)lines.push('إجمالي الوزن: '+formatWeight(d.weight_kg)+' كجم');
   lines.push('إجمالي الفاتورة: '+formatMoney(d.total)+' ج.م');
   var bal=cur.raw.balance;
   if(typeof bal==='number'){
@@ -558,7 +559,7 @@ function renderInv(d,name){
   document.getElementById('totalVal').textContent=d.total.toLocaleString('en',{minimumFractionDigits:2})+' \u062c.\u0645';
   // Weight
   if(d.weight_kg!=null){
-    var w=d.weight_kg;var ws=w%1===0?w.toFixed(0):parseFloat(w.toFixed(2)).toString();
+    var ws=formatWeight(d.weight_kg);
     document.getElementById('weightVal').textContent=ws+' \u0643\u062c\u0645';
     document.getElementById('weightBar').style.display='flex';
   }else{
