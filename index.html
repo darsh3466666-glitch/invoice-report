@@ -188,15 +188,15 @@ body.light .weight-bar .w-label{color:var(--text)}
   .update-panel h2{font-size:1.1rem}
   .update-panel p{font-size:.8rem}
 }
-.calc{border-top:1px solid var(--card-border);padding:20px 12px 24px}
+.calc{border-top:1px solid var(--card-border);padding:20px 4px 24px}
 .calc h3{font-size:1rem;font-weight:800;color:var(--text)}
 .calc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .calc-head h3{margin-bottom:0}
 .calc-reset{min-height:40px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;background:var(--input-bg);border:1.5px solid var(--input-border);color:var(--text);font-size:.95rem;font-weight:700;font-family:'Cairo','Tajawal',sans-serif;cursor:pointer;white-space:nowrap}
 .calc-reset svg{width:18px;height:18px;flex:none}
 .calc-table{margin-bottom:12px}
-.calc-table td{padding:8px 3px}
-.calc-table input{width:100%;min-width:0;box-sizing:border-box;padding:8px 3px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font-size:1.05rem;font-family:'Cairo','Cairo','Tajawal',sans-serif}
+.calc-table td{padding:8px 2px}
+.calc-table input{width:100%;min-width:0;box-sizing:border-box;padding:8px 0;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:1.05rem;font-family:'Cairo','Cairo','Tajawal',sans-serif}
 .calc-table input:focus{outline:2px solid #6366f1;outline-offset:1px;background:var(--input-bg)}
 .calc-table input.calc-name-edit{font-size:1.05rem;font-weight:700;text-align:right}
 .calc-table .calc-name-view{display:block;font-size:1.05rem;font-weight:700;color:var(--text);text-align:right;line-height:1.4;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
@@ -498,7 +498,7 @@ function calcFitNum(el){
   var f=el.getAttribute('data-f');
   var floor=f==='qty'?6:4;
   var n=String(el.value).length;
-  el.style.width=Math.max(n+1,floor)+'ch';
+  el.style.width=Math.max(n,floor)+'ch';
   el.size=Math.max(1,n);
 }
 function calcRender(){
@@ -511,7 +511,7 @@ function calcRender(){
     if(sq.length>maxQ)maxQ=sq.length;
     if(sp.length>maxP)maxP=sp.length;
   }
-  var qw=Math.max(6,maxQ+1),pw=Math.max(4,maxP+1);
+  var qw=Math.max(6,maxQ),pw=Math.max(4,maxP);
   var html='';
   for(var i=0;i<calcRows.length;i++){
     var r=calcRows[i];
