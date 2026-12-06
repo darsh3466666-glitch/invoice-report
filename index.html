@@ -107,12 +107,12 @@ body{font-family:'Cairo','Tajawal',-apple-system,'SF Pro Display',sans-serif;bac
 .state-msg .icon{font-size:4rem;opacity:.3;margin-bottom:16px}
 .state-msg .msg{font-size:1.15rem;color:var(--text-faint);font-weight:500}
 .state-msg .hint{font-size:.9rem;color:var(--text-dim);font-weight:600;margin-top:8px}
-.quick-list{margin-top:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
-.quick-list span{padding:8px 14px;border-radius:14px;background:var(--quick-bg);border:1px solid var(--quick-border);font-size:1.05rem;color:var(--quick-text);cursor:pointer;transition:all .2s}
+.quick-list{margin-top:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.quick-list span{flex:1 1 45%;padding:6px 12px;border-radius:10px;background:var(--quick-bg);border:1px solid var(--quick-border);font-size:.85rem;color:var(--quick-text);cursor:pointer;transition:all .2s}
 .quick-list span:hover{background:var(--quick-hover-bg);border-color:var(--badge-num-border);color:var(--quick-hover-text)}
 .fuzzy-hint{text-align:center;margin-top:8px;font-size:.85rem;color:var(--fuzzy-text);font-weight:600;display:none}
 .fuzzy-hint.show{display:block}
-.quick-label{text-align:right;margin-top:14px;margin-bottom:8px;font-size:.85rem;font-weight:700;color:var(--text-faint)}
+.quick-label{text-align:right;margin-top:14px;margin-bottom:8px;font-size:.8rem;font-weight:700;color:var(--text-faint)}
 .last-update{text-align:center;margin-top:8px;font-size:.8rem;color:var(--text-dim);font-weight:600}
 .result-btns{flex-wrap:wrap}
 
@@ -150,9 +150,9 @@ body.light .weight-bar .w-label{color:var(--text)}
   .search-row{flex-direction:column;gap:6px}
   #searchBtn{padding:12px;font-size:.9rem;border-radius:12px;width:100%}
   #search{font-size:1.15rem;padding:13px 13px 13px 44px;border-radius:12px}
-  .quick-label{text-align:right;margin-top:14px;margin-bottom:8px;font-size:.85rem}
-  .quick-list{gap:8px;margin-top:0;justify-content:flex-start}
-  .quick-list span{padding:8px 14px;font-size:1.05rem;border-radius:14px}
+  .quick-label{text-align:right;margin-top:14px;margin-bottom:8px;font-size:.8rem}
+  .quick-list{gap:6px;margin-top:0;justify-content:flex-start}
+  .quick-list span{padding:6px 12px;font-size:.85rem;border-radius:10px}
   .res-header{padding:20px 16px 16px;flex-direction:column;align-items:stretch;gap:12px}
   .res-header .cust-name{width:100%}
   .res-header .cust-name{font-size:1.3rem;line-height:1.3}
@@ -195,21 +195,23 @@ body.light .weight-bar .w-label{color:var(--text)}
 .calc-reset{min-height:40px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;background:var(--input-bg);border:1.5px solid var(--input-border);color:var(--text);font-size:.95rem;font-weight:700;font-family:'Cairo','Tajawal',sans-serif;cursor:pointer;white-space:nowrap}
 .calc-reset svg{width:18px;height:18px;flex:none}
 .calc-table{margin-bottom:12px}
-.calc-table th:last-child,.calc-table td:last-child{width:26px;text-align:center}
 .calc-table td{padding:8px 3px}
 .calc-table input{width:100%;min-width:0;box-sizing:border-box;padding:8px 3px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font-size:1.05rem;font-family:'Cairo','Cairo','Tajawal',sans-serif}
 .calc-table input:focus{outline:2px solid #6366f1;outline-offset:1px;background:var(--input-bg)}
-.calc-table input.calc-name{font-size:1.05rem;font-weight:600;text-align:right}
+.calc-table input.calc-name-edit{font-size:1.05rem;font-weight:600;text-align:right}
+.calc-table .calc-name-view{display:block;font-size:1.05rem;font-weight:600;color:var(--text);text-align:right;line-height:1.4;overflow-wrap:break-word;white-space:normal;cursor:pointer}
+.calc-table input.calc-name-edit{display:none}
+.calc-table input.calc-name-edit.on{display:block}
 .calc-table input.calc-num{font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;text-align:center;font-size:1.05rem;font-weight:700}
-.calc-table .calc-qty{width:80px}
-.calc-table .calc-price{width:100px}
+.calc-table .calc-qty{min-width:44px}
+.calc-table .calc-price{min-width:56px}
 .calc-table input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .calc-table input[type=number]::-webkit-outer-spin-button,.calc-table input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .calc-table input::placeholder{color:var(--text-dim)}
-.calc-table .calc-line-total{font-size:1.05rem;font-weight:800;color:var(--total-text);white-space:nowrap;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr}
-.calc-table .calc-del{min-height:36px;min-width:0;width:100%;display:inline-flex;align-items:center;justify-content:center;background:rgba(239,68,68,0.06);border:1.5px solid rgba(239,68,68,0.20);border-radius:8px;color:#ef4444;cursor:pointer;padding:2px}
-.calc-table .calc-del svg{width:18px;height:18px}
-body.light .calc-table .calc-del{color:#dc2626;background:rgba(220,38,38,0.05);border-color:rgba(220,38,38,0.20)}
+.calc-table .calc-line-total{display:inline-block;min-width:60px;font-size:1.05rem;font-weight:800;color:var(--total-text);white-space:nowrap;font-family:'SF Mono','Cascadia Code',monospace;direction:ltr;border-bottom:1px dotted var(--text-faint);cursor:pointer}
+.calc-table .calc-line-total.confirm{color:#ef4444;border-bottom-color:#ef4444}
+body.light .calc-table .calc-line-total.confirm{color:#dc2626;border-bottom-color:#dc2626}
+.calc-table td.calc-total-cell{cursor:pointer}
 .calc-add{margin-bottom:12px}
 .calc .totals-row{margin:12px 0 16px}
 .calc-btns{display:flex;flex-direction:row;gap:10px}
@@ -313,7 +315,7 @@ body.light .calc-table .calc-del{color:#dc2626;background:rgba(220,38,38,0.05);b
       <div class="calc-head"><h3>الآلة الحاسبة</h3><button type="button" class="calc-reset" id="btnCalcReset" onclick="calcReset()" title="استعادة الفاتورة الأصلية" aria-label="استعادة الفاتورة الأصلية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>استعادة</button></div>
       <datalist id="calcItems"></datalist>
       <table class="items-table calc-table">
-        <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead>
+        <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
         <tbody id="calcRows"></tbody>
       </table>
       <button class="btn-print calc-add" id="btnCalcAdd" onclick="calcAddRow()">+ إضافة صنف</button>
@@ -474,6 +476,8 @@ function copyInvoiceText(){var t=buildInvoiceText();if(!t)return;copyTextToClipb
 // ====== CALCULATOR (editable copy of the shown invoice; never changes the recorded invoice) ======
 var calcRows=[];
 var calcSource=[];
+var calcEditing=-1;
+var calcConfirm=-1;
 var CALC_SVC={'تصنيع':1,'عمال':1,'نقل':1};
 function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function buildCalcItems(){
@@ -484,8 +488,8 @@ function buildCalcItems(){
   dl.innerHTML=names.map(function(n){return '<option value="'+escAttr(n)+'">';}).join('');
 }
 function buildCalcRows(items){
-  calcRows=[];calcSource=[];
-  if(items){for(var i=0;i<items.length;i++){var r={item:items[i].item,qty:Number(items[i].qty)||0,price:Number(items[i].price)||0};calcRows.push(r);calcSource.push({item:r.item,qty:r.qty,price:r.price});}}
+  calcRows=[];calcSource=[];calcEditing=-1;calcConfirm=-1;
+  if(items){for(var i=0;i<items.length;i++){var r={item:items[i].item,qty:Number(items[i].qty)||0,price:Math.round(Number(items[i].price)*100)/100};calcRows.push(r);calcSource.push({item:r.item,qty:r.qty,price:r.price});}}
   calcRender();
 }
 function calcReset(){buildCalcRows(calcSource);}
@@ -494,21 +498,25 @@ function calcRender(){
   var html='';
   for(var i=0;i<calcRows.length;i++){
     var r=calcRows[i];
+    var qv=(r.qty===''||Number(r.qty)===0?'':formatQty(r.qty));
+    var pv=(r.price===''||Number(r.price)===0?'':Number(r.price).toFixed(2));
+    var ed=(calcEditing===i);
     html+='<tr>'
-      +'<td><input class="calc-name" type="text" list="calcItems" value="'+escAttr(r.item)+'" placeholder="اسم الصنف" data-i="'+i+'" data-f="item" oninput="calcRowInput(this)"></td>'
-      +'<td><input class="calc-num calc-qty" type="text" inputmode="decimal" value="'+(r.qty===''||Number(r.qty)===0?'':formatQty(r.qty))+'" data-i="'+i+'" data-f="qty" oninput="calcRowInput(this)" onblur="calcQtyBlur(this)" aria-label="الكمية"></td>'
-      +'<td><input class="calc-num calc-price" type="number" inputmode="decimal" min="0" step="any" value="'+(r.price===''||Number(r.price)===0?'':r.price)+'" data-i="'+i+'" data-f="price" oninput="calcRowInput(this)" aria-label="السعر"></td>'
-      +'<td><span class="calc-line-total">'+formatTotal((Number(r.qty)||0)*(Number(r.price)||0))+'</span></td>'
-      +'<td><button type="button" class="calc-del" data-i="'+i+'" onclick="calcDelRow(this)" aria-label="حذف الصنف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td>'
+      +'<td><span class="calc-name-view" data-i="'+i+'" onclick="calcNameEdit(this)"'+(ed?' style="display:none"':'')+'>'+escAttr(r.item)+'</span><input class="calc-name-edit'+(ed?' on':'')+'" type="text" list="calcItems" size="'+Math.max(1,String(r.item||'').length)+'" value="'+escAttr(r.item)+'" placeholder="اسم الصنف" data-i="'+i+'" data-f="item" oninput="calcRowInput(this)" onblur="calcNameSave(this)" onkeydown="calcNameKey(this,event)"></td>'
+      +'<td><input class="calc-num calc-qty" type="text" inputmode="decimal" size="'+Math.max(1,String(qv).length)+'" value="'+escAttr(qv)+'" data-i="'+i+'" data-f="qty" oninput="calcRowInput(this)" onblur="calcQtyBlur(this)" aria-label="الكمية"></td>'
+      +'<td><input class="calc-num calc-price" type="number" inputmode="decimal" min="0" step="any" size="'+Math.max(1,String(pv).length)+'" value="'+pv+'" data-i="'+i+'" data-f="price" oninput="calcRowInput(this)" onblur="calcPriceBlur(this)" aria-label="السعر"></td>'
+      +'<td class="calc-total-cell" data-i="'+i+'" onclick="calcTotalTap(this)" title="اضغط مرتين للحذف"><span class="calc-line-total">'+formatTotal((Number(r.qty)||0)*(Number(r.price)||0))+'</span></td>'
       +'</tr>';
   }
   c.innerHTML=html;
   calcUpdate();
+  if(calcEditing>=0){var rowsEl=document.getElementById('calcRows');if(rowsEl&&rowsEl.querySelector){var inp=rowsEl.querySelector('input.calc-name-edit.on');if(inp&&inp.focus)inp.focus();}}
 }
 function calcRowInput(el){
   if(!el||!el.getAttribute)return;
   var i=parseInt(el.getAttribute('data-i'),10),f=el.getAttribute('data-f');
   if(isNaN(i)||!calcRows[i])return;
+  if(calcConfirm!==-1){calcConfirm=-1;}
   if(f==='item'){calcRows[i].item=el.value;}
   else if(f==='qty'){calcRows[i].qty=Math.max(0,Number(String(el.value).replace(/[,\s]/g,''))||0);}
   else if(f==='price'){calcRows[i].price=Math.max(0,Number(el.value)||0);}
@@ -521,6 +529,16 @@ function calcQtyBlur(el){
   var v=Math.max(0,Number(String(el.value).replace(/[,\s]/g,''))||0);
   calcRows[i].qty=v;
   el.value=(v===0?'':formatQty(v));
+  calcUpdate();
+}
+function calcPriceBlur(el){
+  if(!el||!el.getAttribute)return;
+  var i=parseInt(el.getAttribute('data-i'),10);
+  if(isNaN(i)||!calcRows[i])return;
+  var v=Math.max(0,Number(el.value)||0);
+  v=Math.round(v*100)/100;
+  calcRows[i].price=v;
+  el.value=(v===0?'':v.toFixed(2));
   calcUpdate();
 }
 function calcUpdate(){
@@ -536,21 +554,57 @@ function calcUpdate(){
   if(rowsEl&&rowsEl.querySelectorAll){
     var spans=rowsEl.querySelectorAll('.calc-line-total');
     for(var j=0;j<spans.length&&j<calcRows.length;j++){
-      spans[j].textContent=formatTotal((Number(calcRows[j].qty)||0)*(Number(calcRows[j].price)||0));
+      var sp=spans[j];
+      if(j===calcConfirm){sp.textContent='حذف؟';if(sp.classList)sp.classList.add('confirm');}
+      else{sp.textContent=formatTotal((Number(calcRows[j].qty)||0)*(Number(calcRows[j].price)||0));if(sp.classList)sp.classList.remove('confirm');}
     }
   }
 }
 function calcAddRow(){
   calcRows.push({item:'',qty:'',price:''});
+  calcEditing=calcRows.length-1;calcConfirm=-1;
+  calcRender();
+}
+function calcDelRowIdx(i){
+  if(isNaN(i)||!calcRows[i])return;
+  calcEditing=-1;calcConfirm=-1;
+  calcRows.splice(i,1);
   calcRender();
 }
 function calcDelRow(btn){
   if(!btn||!btn.getAttribute)return;
   var i=parseInt(btn.getAttribute('data-i'),10);
-  if(isNaN(i)||!calcRows[i])return;
-  calcRows.splice(i,1);
-  calcRender();
+  calcDelRowIdx(i);
 }
+function calcTotalTap(td){
+  if(!td||!td.getAttribute)return;
+  var i=parseInt(td.getAttribute('data-i'),10);
+  if(isNaN(i)||!calcRows[i])return;
+  if(calcConfirm===i){calcConfirm=-1;calcDelRowIdx(i);}
+  else{calcConfirm=i;calcUpdate();}
+}
+function calcCancelConfirm(){if(calcConfirm!==-1){calcConfirm=-1;calcUpdate();}}
+function calcNameEdit(el){
+  if(!el||!el.getAttribute)return;
+  var i=parseInt(el.getAttribute('data-i'),10);
+  if(isNaN(i)||!calcRows[i])return;
+  calcConfirm=-1;calcEditing=i;calcRender();
+}
+function calcNameSave(el){
+  if(!el||!el.getAttribute)return;
+  var i=parseInt(el.getAttribute('data-i'),10);
+  if(isNaN(i)||!calcRows[i])return;
+  var v=String(el.value==null?'':el.value).trim();
+  if(v!==''){calcRows[i].item=v;}
+  if(calcEditing!==-1&&calcEditing!==i){return;}
+  if(v===''){
+    if(calcRows[i].item){calcEditing=-1;calcRender();}
+    return;
+  }
+  calcEditing=-1;calcRender();
+}
+function calcNameKey(el,ev){if(ev&&ev.key==='Enter'){if(el.blur)el.blur();}}
+if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var t=e&&e.target;if(!t)return;var n=t,inside=false;while(n){if(n.classList&&n.classList.contains&&n.classList.contains('calc-total-cell')){inside=true;break;}n=n.parentNode;}if(!inside)calcCancelConfirm();});}
 function calcCopyText(){
   var cur=currentInvoice();if(!cur)return '';
   var dn=DISPLAY_NAME[window._currentCustomer]||window._currentCustomer;
