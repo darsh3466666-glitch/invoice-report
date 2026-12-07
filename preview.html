@@ -200,10 +200,6 @@ body.light .weight-bar .w-label{color:var(--text)}
 .mixer-row input:focus{border-color:var(--input-focus);box-shadow:0 0 20px var(--input-shadow)}
 .mixer-btn{flex:none;padding:10px 22px;border:none;border-radius:10px;background:var(--btn-bg);color:#fff;font-size:1.1rem;font-weight:800;font-family:'Cairo','Tajawal',sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 25px rgba(99,102,241,.3)}
 .mixer-btn:active{transform:translateY(1px)}
-.mixer-hint{margin-top:8px;font-size:.9rem;font-weight:600;color:var(--text-dim);text-align:center}
-.mixer-hint.error{color:#f87171}
-.mixer-hint.ok{color:var(--total-text)}
-body.light .mixer-hint.error{color:#dc2626}
 .calc-table{margin-bottom:12px}
 .calc-table td{padding:8px 2px}
 .calc-table input{width:100%;min-width:0;box-sizing:border-box;padding:8px 0;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:1.05rem;font-family:'Cairo','Cairo','Tajawal',sans-serif}
@@ -325,10 +321,9 @@ body.light .calc-table .calc-line-total.confirm{color:#dc2626;border-bottom-colo
       <div class="calc-head"><h3>الآلة الحاسبة</h3><button type="button" class="calc-reset" id="btnCalcReset" onclick="calcReset()" title="استعادة الفاتورة الأصلية" aria-label="استعادة الفاتورة الأصلية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>استعادة</button></div>
       <div class="mixer-bar">
         <div class="mixer-row">
-          <input id="mixerTons" type="text" inputmode="decimal" placeholder="عدد الأطنان — مثال: 4" aria-label="الخلاط بالطن">
+          <input id="mixerTons" type="text" inputmode="decimal" aria-label="الخلاط بالطن">
           <button type="button" class="mixer-btn" id="btnMixer" onclick="applyMixer()">الخلاط</button>
         </div>
-        <div class="mixer-hint" id="mixerHint">اكتب عدد أطنان الخلاط، والكميات تتضرب في نص العدد — الأسعار زي ما هي</div>
       </div>
       <datalist id="calcItems"></datalist>
       <table class="items-table calc-table">
@@ -516,11 +511,8 @@ function calcReset(){buildCalcRows(calcSource);}
 // Base is always the original invoice (calcSource), never the current edited
 // rows, so applying twice does not compound. Service rows (تصنيع/عمال/نقل)
 // keep qty 1. Rows the user added himself are left as-is.
-var MIXER_HINT_DEFAULT='اكتب عدد أطنان الخلاط، والكميات تتضرب في نص العدد — الأسعار زي ما هي';
 function mixerClear(){
   var inp=document.getElementById('mixerTons');if(inp)inp.value='';
-  var h=document.getElementById('mixerHint');
-  if(h){h.textContent=MIXER_HINT_DEFAULT;if(h.classList){h.classList.remove('error');h.classList.remove('ok');}}
 }
 function parseMixerTons(s){
   if(s==null)return NaN;
@@ -533,11 +525,9 @@ function parseMixerTons(s){
 }
 function applyMixer(){
   var inp=document.getElementById('mixerTons');
-  var hint=document.getElementById('mixerHint');
-  function fail(msg){if(hint){hint.textContent=msg;if(hint.classList){hint.classList.add('error');hint.classList.remove('ok');}}}
   var tons=parseMixerTons(inp?inp.value:'');
-  if(!isFinite(tons)||tons<=0){fail('اكتب عدد أطنان صحيح أكبر من صفر — مثال: 4');return;}
-  if(!calcSource||!calcSource.length){fail('مفيش فاتورة معروضة دلوقتي');return;}
+  if(!isFinite(tons)||tons<=0)return;
+  if(!calcSource||!calcSource.length)return;
   var f=tons/2;
   var srcByName={};
   for(var s=0;s<calcSource.length;s++){
@@ -553,7 +543,6 @@ function applyMixer(){
   }
   calcRows=next;calcEditing=-1;calcConfirm=-1;
   calcRender();
-  if(hint){hint.textContent='الخلاط '+formatQty(tons)+' طن — الكميات اتضربت في '+formatQty(f)+'، والأسعار زي ما هي';if(hint.classList){hint.classList.add('ok');hint.classList.remove('error');}}
 }
 function calcFitNum(el){
   if(!el||el.value==null||!el.style||!el.getAttribute)return;
